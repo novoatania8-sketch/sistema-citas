@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Citas Médicas</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; padding: 20px; }
+  h2 { text-align: center; color: #003366; }
+  .container { background: white; padding: 20px; max-width: 400px; margin: auto; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+  input, select, button { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+  button { background-color: #007bff; color: white; cursor: pointer; }
+  button:hover { background-color: #0056b3; }
+  #citas { margin-top: 20px; }
+  .mensaje { color: green; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="container" id="login">
+  <h2>Ingreso al Sistema</h2>
+  <input type="text" id="usuario" placeholder="Usuario">
+  <input type="password" id="clave" placeholder="Contraseña">
+  <button onclick="login()">Ingresar</button>
+  <p id="loginMsg" class="mensaje"></p>
+</div>
+
+<div class="container" id="panel" style="display:none;">
+  <h2>Agendar Cita Médica</h2>
+  <label>Nombre del paciente</label>
+  <input type="text" id="paciente" placeholder="Ej: Juan Pérez">
+  <label>Especialidad</label>
+  <select id="especialidad">
+    <option value="">Seleccione</option>
+    <option>Medicina General</option>
+    <option>Odontología</option>
+    <option>Pediatría</option>
+  </select>
+  <label>Fecha</label>
+  <input type="date" id="fecha">
+  <button onclick="agendar()">Agendar Cita</button>
+  <button onclick="cerrarSesion()">Cerrar Sesión</button>
+  <p id="msg" class="mensaje"></p>
+  <div id="citas"></div>
+</div>
+
+<script>
+  function login() {
+    let user = document.getElementById('usuario').value;
+    let pass = document.getElementById('clave').value;
+    if (user === "admin" && pass === "1234") {
+      document.getElementById('login').style.display = "none";
+      document.getElementById('panel').style.display = "block";
+      document.getElementById('loginMsg').textContent = "";
+    } else {
+      document.getElementById('loginMsg').textContent = "Usuario o contraseña incorrecta";
+    }
+  }
+
+  function agendar() {
+    let paciente = document.getElementById('paciente').value;
+    let esp = document.getElementById('especialidad').value;
+    let fecha = document.getElementById('fecha').value;
+    if (paciente && esp && fecha) {
+      let lista = document.getElementById('citas');
+      let nueva = document.createElement('p');
+      nueva.textContent = "✅ Cita registrada: " + paciente + " - " + esp + " - " + fecha;
+      lista.appendChild(nueva);
+      document.getElementById('msg').textContent = "Cita agendada con éxito.";
+    } else {
+      document.getElementById('msg').textContent = "Debe completar todos los campos.";
+    }
+  }
+
+  function cerrarSesion() {
+    document.getElementById('panel').style.display = "none";
+    document.getElementById('login').style.display = "block";
+    document.getElementById('usuario').value = "";
+    document.getElementById('clave').value = "";
+    document.getElementById('loginMsg').textContent = "Sesión cerrada correctamente.";
+  }
+</script>
+</body>
+</html>
